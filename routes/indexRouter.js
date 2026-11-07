@@ -13,6 +13,8 @@ indexRouter.post(
     failureMessage: true,
   }),
 );
+indexRouter.get("/register", indexController.getRegisterForm);
+indexRouter.post("/register", indexController.postRegisterForm);
 indexRouter.get("/log-out", indexController.getLogOut);
 indexRouter.get("/{*splat}", indexController.getInvalid);
 

@@ -1,12 +1,68 @@
+import bcrypt from "bcryptjs";
 import { CustomNotFoundError } from "../errors/CustomNotFoundError.js";
+import { validationResult, matchedData } from "express-validator";
+import { prisma } from "../lib/prisma.js";
+import { validateRegister } from "../lib/validators.js";
 
 function getHome(req, res) {
   const loginMessage = req.session.messages?.[0];
+  const confirmMessage = req.session.confirmMessage;
 
   delete req.session.messages;
+  delete req.session.confirmMessage;
 
-  res.render("index", { loginMessage: loginMessage });
+  res.render("index", {
+    confirmMessage: confirmMessage,
+    loginMessage: loginMessage,
+  });
 }
+
+function getRegisterForm(req, res) {
+  res.render("registerForm", {
+    firstname: "",
+    lastname: "",
+    username: "",
+    errors: null,
+  });
+}
+
+const postRegisterForm = [
+  validateRegister,
+  async (req, res) => {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      const values = matchedData(req);
+
+      return res.status(400).render("registerForm", {
+        firstname: values.firstname,
+        lastname: values.lastname,
+        username: values.username,
+        errors: errors.array(),
+      });
+    }
+
+    try {
+      const { firstname, lastname, username, password } = matchedData(req);
+      const hashedPassword = await bcrypt.hash(password, 10);
+
+      await prisma.user.create({
+        data: {
+          firstname: firstname,
+          lastname: lastname,
+          username: username,
+          password: hashedPassword,
+        },
+      });
+
+      req.session.confirmMessage = "User created successfully.";
+      res.redirect("/");
+    } catch (error) {
+      console.error(error);
+      next(error);
+    }
+  },
+];
 
 function getLogOut(req, res, next) {
   req.logout((err) => {
@@ -14,6 +70,7 @@ function getLogOut(req, res, next) {
       return next(err);
     }
 
+    req.session.confirmMessage = "User logged out";
     res.redirect("/");
   });
 }
@@ -22,4 +79,4 @@ function getInvalid(req, res) {
   throw new CustomNotFoundError("Page Not Found");
 }
 
-export { getHome, getInvalid, getLogOut };
+export { getHome, getRegisterForm, postRegisterForm, getInvalid, getLogOut };
