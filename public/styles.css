@@ -245,3 +245,12 @@ ERRORS
 .errors li {
   font-size: 1.2rem;
 }
+
+/*-----------------------
+INDEX
+-----------------------*/
+
+.confirm-msg {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
