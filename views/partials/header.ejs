@@ -5,6 +5,15 @@
         <li>
           <a href="/">HOME</a>
         </li>
+        <% if (currentUser) { %>
+        <li class="log-in">
+          <a href="/log-out">LOG OUT</a>
+        </li>
+        <% } else { %>
+        <li class="log-in">
+          <a href="/">LOG IN</a>
+        </li>
+        <% } %>
       </ul>
     </nav>
   </div>

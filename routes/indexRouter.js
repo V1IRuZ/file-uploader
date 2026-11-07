@@ -13,6 +13,7 @@ indexRouter.post(
     failureMessage: true,
   }),
 );
+indexRouter.get("/log-out", indexController.getLogOut);
 indexRouter.get("/{*splat}", indexController.getInvalid);
 
 export { indexRouter };
