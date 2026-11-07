@@ -13,5 +13,6 @@ indexRouter.post(
     failureMessage: true,
   }),
 );
+indexRouter.get("/{*splat}", indexController.getInvalid);
 
 export { indexRouter };

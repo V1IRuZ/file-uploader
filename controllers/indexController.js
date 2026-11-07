@@ -1,3 +1,5 @@
+import { CustomNotFoundError } from "../errors/CustomNotFoundError.js";
+
 function getHome(req, res) {
   const loginMessage = req.session.messages?.[0];
 
@@ -6,4 +8,8 @@ function getHome(req, res) {
   res.render("index", { loginMessage: loginMessage });
 }
 
-export { getHome };
+function getInvalid(req, res) {
+  throw new CustomNotFoundError("Page Not Found");
+}
+
+export { getHome, getInvalid };
