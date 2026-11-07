@@ -185,6 +185,36 @@ form label {
   margin-left: 6px;
 }
 
+form fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: 10px;
+  border-color: var(--cyan);
+  padding: 16px;
+}
+
+form legend {
+  border: 2px solid var(--cyan);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.form {
+  width: clamp(320px, 100%, 600px);
+}
+
+.form.register {
+  margin: 0 auto;
+  border-style: none;
+}
+
+.form.register h2 {
+  font-size: 1.5rem;
+}
+
 .form.log-in {
   width: clamp(320px, 100%, 500px);
 }
@@ -244,6 +274,7 @@ ERRORS
 
 .errors li {
   font-size: 1.2rem;
+  color: var(--red);
 }
 
 /*-----------------------
