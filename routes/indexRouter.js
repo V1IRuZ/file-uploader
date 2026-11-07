@@ -1,10 +1,10 @@
 import { Router } from "express";
 import passport from "passport";
-import { getHome } from "../controllers/indexController.js";
+import * as indexController from "../controllers/indexController.js";
 
 const indexRouter = Router();
 
-indexRouter.get("/", getHome);
+indexRouter.get("/", indexController.getHome);
 indexRouter.post(
   "/log-in",
   passport.authenticate("local", {
