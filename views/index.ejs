@@ -12,6 +12,14 @@
   <div class="page">
     <%- include('partials/header') %>
     <main class="content">
+      <% if (locals.confirmMessage) { %>
+      <div class="confirm-msg">
+        <p><%= confirmMessage %></p>
+      </div>
+      <% } %>
+      <% if (locals.currentUser) { %>
+      <h2>WELCOME BACK <%= currentUser.username %></h2>
+      <% } else { %>
       <form action="/log-in" method="post" class="form log-in">
         <% if (locals.loginMessage) { %>
         <p class="login-message"><%= loginMessage %></p>
@@ -29,6 +37,7 @@
           <a href="/register">CREATE ACCOUNT</a>
         </div>
       </form>
+      <% } %>
     </main>
     <%- include('partials/footer') %>
   </div>
