@@ -134,6 +134,14 @@ header a {
   font-size: min(1.8rem, 3vw + 6px);
 }
 
+.main-links {
+  display: flex;
+}
+
+.main-links .log-in {
+  margin-left: auto;
+}
+
 footer {
   border-top: 2px solid var(--cyan);
 }
