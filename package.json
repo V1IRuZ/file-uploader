@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node --env-file=.env --watch app.js",
-    "reset": "node scripts/resetDatabse.js"
+    "reset": "node scripts/resetDatabse.js",
+    "populate": "node --env-file=.env scripts/populateDatabase.js"
   },
   "repository": {
     "type": "git",
