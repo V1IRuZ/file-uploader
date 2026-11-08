@@ -10,6 +10,19 @@ async function main() {
       firstname: "Jack",
       lastname: "Smith",
       password: password,
+      folders: {
+        create: [
+          {
+            name: "My Documents",
+          },
+          {
+            name: "Other stuff",
+          },
+        ],
+      },
+    },
+    include: {
+      folders: true,
     },
   });
 
