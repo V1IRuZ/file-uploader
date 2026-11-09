@@ -285,3 +285,23 @@ INDEX
   font-size: 1.2rem;
   margin-bottom: 16px;
 }
+
+.folders {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.folders li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  padding: 8px;
+  border: 2px solid var(--cyan);
+}
+
+.folders a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
