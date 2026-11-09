@@ -19,6 +19,16 @@ model User {
   lastname  String
   password  String
   folders   Folder[]
+  files     File[]
+}
+
+model File {
+  id         Int       @id @default(autoincrement())
+  title      String
+  path       String
+  author     User      @relation(fields: [authorId], references: [id])
+  authorId   Int
+  uploadedAt DateTime?
 }
 
 model Folder {
