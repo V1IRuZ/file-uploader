@@ -19,6 +19,12 @@
       <% } %>
       <% if (locals.currentUser) { %>
       <h2>WELCOME BACK <%= currentUser.username %></h2>
+      <div class="dashboard">
+        <form action="/upload" method="post" enctype="multipart/form-data">
+          <input type="file" name="file">
+          <button type="submit">UPLOAD FILE</button>
+        </form>
+      </div>
       <ul class="folders">
         <% currentUser.folders.map((folder) => { %>
         <li class="folder">
