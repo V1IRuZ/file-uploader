@@ -40,7 +40,7 @@ function configurePassport(passport) {
     try {
       const user = await prisma.user.findUnique({
         where: { id: id },
-        include: { folders: true },
+        include: { folders: true, files: true },
       });
 
       done(null, user);
