@@ -76,9 +76,11 @@ async function postUpload(req, res) {
     data: {
       files: {
         create: {
-          title: req.file.originalname,
-          path: req.file.path,
-          uploadedAt: new Date(),
+          filename: req.file.filename,
+          originalName: req.file.originalname,
+          storagePath: req.file.path,
+          size: req.file.size,
+          mimeType: req.file.mimetype,
         },
       },
     },

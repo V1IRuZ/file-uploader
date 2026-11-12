@@ -23,14 +23,17 @@ model User {
 }
 
 model File {
-  id         Int       @id @default(autoincrement())
-  title      String
-  path       String
-  userId     Int
-  folderId   Int?
-  uploadedAt DateTime? @default(now())
-  user       User      @relation(fields: [userId], references: [id])
-  folder     Folder?   @relation(fields: [folderId], references: [id])
+  id           Int       @id @default(autoincrement())
+  filename     String
+  originalName String
+  storagePath  String
+  size         Int
+  mimeType     String
+  userId       Int
+  folderId     Int?
+  uploadedAt   DateTime? @default(now())
+  user         User      @relation(fields: [userId], references: [id])
+  folder       Folder?   @relation(fields: [folderId], references: [id])
 }
 
 model Folder {
