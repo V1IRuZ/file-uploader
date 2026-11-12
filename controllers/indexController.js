@@ -64,6 +64,32 @@ const postRegisterForm = [
   },
 ];
 
+async function postUpload(req, res) {
+  const { id } = req.user;
+
+  if (!req.file) {
+    return res.redirect("/");
+  }
+
+  await prisma.user.update({
+    where: { id: id },
+    data: {
+      files: {
+        create: {
+          title: req.file.originalname,
+          path: req.file.path,
+          uploadedAt: new Date(),
+        },
+      },
+    },
+    include: { files: true },
+  });
+
+  console.log(req.file);
+  req.session.confirmMessage = "File Uploaded!";
+  res.redirect("/");
+}
+
 function getLogOut(req, res, next) {
   req.logout((err) => {
     if (err) {
@@ -79,4 +105,11 @@ function getInvalid(req, res) {
   throw new CustomNotFoundError("Page Not Found");
 }
 
-export { getHome, getRegisterForm, postRegisterForm, getInvalid, getLogOut };
+export {
+  getHome,
+  getRegisterForm,
+  postRegisterForm,
+  getInvalid,
+  postUpload,
+  getLogOut,
+};
