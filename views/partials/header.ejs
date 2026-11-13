@@ -7,7 +7,8 @@
         </li>
         <% if (currentUser) { %>
         <li class="log-in">
-          <a href="/log-out">LOG OUT</a>
+          <button id="open-logout">LOG OUT</button>
+          <%- include('modals/logOut') %>
         </li>
         <% } else { %>
         <li class="log-in">
@@ -18,3 +19,5 @@
     </nav>
   </div>
 </header>
+
+<script src="/js/logOutDialog.js" defer></script>
