@@ -130,8 +130,15 @@ header .content {
   padding: min(1vw, 16px);
 }
 
-header a {
+header a,
+header button {
   font-size: min(1.8rem, 3vw + 6px);
+}
+
+header button {
+  background-color: var(--black);
+  color: var(--white);
+  border-style: none;
 }
 
 .main-links {
