@@ -9,11 +9,26 @@
   <ul class="folders">
     <% currentUser.folders.map((folder) => { %>
     <li class="folder">
-      <a href="">
-        <img src="/icons/folder-svgrepo-com.svg" alt="">
+      <a href="/folders/<%= folder.id %>">
+        <img src="/icons/folder.svg" alt="">
         <span><%= folder.name  %></span>
       </a>
-      <span><%= folder.modifiedAt %></span>
+      <button>
+        EDIT
+      </button>
+    </li>
+    <% }) %>
+  </ul>
+  <ul class="files">
+    <% currentUser.files.map((file) => { %>
+    <li class="file">
+      <a href="/files/<%= file.id %>">
+        <img src="/icons/file.svg" alt="">
+        <span><%= file.originalName %></span>
+      </a>
+      <button>
+        EDIT
+      </button>
     </li>
     <% }) %>
   </ul>
