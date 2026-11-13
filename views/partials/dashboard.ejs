@@ -1,0 +1,18 @@
+  <div class="dashboard">
+    <h2>WELCOME BACK <%= currentUser.username %></h2>
+    <div class="options">
+      <button class="open-upload">UPLOAD FILE</button>
+    </div>
+    <%- include('modals/uploadFile') %>
+    <ul class="folders">
+      <% currentUser.folders.map((folder) => { %>
+      <li class="folder">
+        <a href="">
+          <img src="/icons/folder-svgrepo-com.svg" alt="">
+          <span><%= folder.name  %></span>
+        </a>
+        <span><%= folder.modifiedAt %></span>
+      </li>
+      <% }) %>
+    </ul>
+  </div>

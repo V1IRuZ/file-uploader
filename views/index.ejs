@@ -18,24 +18,7 @@
       </div>
       <% } %>
       <% if (locals.currentUser) { %>
-      <h2>WELCOME BACK <%= currentUser.username %></h2>
-      <div class="dashboard">
-        <form action="/upload" method="post" enctype="multipart/form-data">
-          <input type="file" name="uploaded_file">
-          <button type="submit">UPLOAD FILE</button>
-        </form>
-      </div>
-      <ul class="folders">
-        <% currentUser.folders.map((folder) => { %>
-        <li class="folder">
-          <a href="">
-            <img src="/icons/folder-svgrepo-com.svg" alt="">
-            <span><%= folder.name  %></span>
-          </a>
-          <span><%= folder.modifiedAt %></span>
-        </li>
-        <% }) %>
-      </ul>
+      <%- include('partials/dashboard') %>
       <% } else { %>
       <form action="/log-in" method="post" class="form log-in">
         <% if (locals.loginMessage) { %>
