@@ -14,6 +14,8 @@ function getHome(req, res) {
   res.render("index", {
     confirmMessage: confirmMessage,
     loginMessage: loginMessage,
+    errors: null,
+    openNewFolderModal: false,
   });
 }
 
@@ -28,7 +30,7 @@ function getRegisterForm(req, res) {
 
 const postRegisterForm = [
   validateRegister,
-  async (req, res) => {
+  async (req, res, next) => {
     const errors = validationResult(req);
 
     if (!errors.isEmpty()) {

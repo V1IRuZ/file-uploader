@@ -2,8 +2,10 @@
   <h2>WELCOME BACK <%= currentUser.username %></h2>
   <div class="options">
     <button id="open-upload">UPLOAD FILE</button>
+    <%- include('modals/uploadFile') %>
+    <button id="open-new-folder">ADD FOLDER</button>
+    <%- include('modals/newFolder', { openNewFolderModal: openNewFolderModal, errors: errors }) %>
   </div>
-  <%- include('modals/uploadFile') %>
   <ul class="folders">
     <% currentUser.folders.map((folder) => { %>
     <li class="folder">

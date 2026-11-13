@@ -18,7 +18,7 @@
       </div>
       <% } %>
       <% if (locals.currentUser) { %>
-      <%- include('partials/dashboard') %>
+      <%- include('partials/dashboard', { openNewFolderModal: openNewFolderModal }) %>
       <% } else { %>
       <form action="/log-in" method="post" class="form log-in">
         <% if (locals.loginMessage) { %>
