@@ -5,8 +5,9 @@ import passport from "passport";
 import session from "express-session";
 import { prisma } from "./lib/prisma.js";
 import { configurePassport } from "./config/passport.js";
-import { indexRouter } from "./routes/indexRouter.js";
 import { PrismaSessionStore } from "@quixo3/prisma-session-store";
+import { indexRouter } from "./routes/indexRouter.js";
+import { foldersRouter } from "./routes/foldersRouter.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -46,6 +47,7 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use("/folders", foldersRouter);
 app.use("/", indexRouter);
 
 app.use((err, req, res, next) => {
