@@ -286,6 +286,19 @@ INDEX
   margin-bottom: 16px;
 }
 
+.dashboard {
+  padding: 8px;
+  border-bottom: 2px solid var(--cyan);
+  margin-bottom: 16px;
+}
+
+.dashboard button {
+  background-color: var(--cyan);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-weight: 900;
+}
+
 .folders {
   display: flex;
   flex-direction: column;
