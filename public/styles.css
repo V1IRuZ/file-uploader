@@ -245,6 +245,29 @@ form legend {
   text-shadow: var(--text-shadow);
 }
 
+input[type="file"] {
+  font-weight: 900;
+  background-color: #2a9d8f;
+  color: var(--white);
+  text-shadow: var(--text-shadow);
+  text-align: center;
+  font-size: 1.2rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+  background-color: var(--black);
+  color: var(--white);
+  font-weight: 900;
+  border-radius: 4px;
+  border-style: none;
+  padding: 4px 8px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
 /*-----------------------
 ERRORS
 -----------------------*/
@@ -333,6 +356,7 @@ MODALS
 -----------------------*/
 
 dialog {
+  width: clamp(320px, 100%, 500px);
   border: 2px solid var(--cyan);
   border-radius: 10px;
   background-color: var(--black);
