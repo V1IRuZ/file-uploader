@@ -293,14 +293,16 @@ INDEX
   margin-bottom: 16px;
 }
 
-.dashboard {
+.dashboard .options {
   padding: 8px;
   border-bottom: 2px solid var(--cyan);
   margin-bottom: 16px;
 }
 
-.dashboard button {
+.dashboard .options button {
   background-color: var(--cyan);
+  color: var(--white);
+  text-shadow: var(--text-shadow);
   padding: 4px 8px;
   border-radius: 8px;
   font-weight: 900;
