@@ -10,3 +10,19 @@ openUploadBtn.addEventListener("click", () => {
 closeUploadBtn.addEventListener("click", () => {
   uploadFileModal.close();
 });
+
+const newFolderModal = document.querySelector("#new-folder");
+const openNewFolderBtn = document.querySelector("#open-new-folder");
+const closeNewFolderBtn = document.querySelector("#close-new-folder");
+
+if (newFolderModal.dataset.open === "true") {
+  newFolderModal.showModal();
+}
+
+openNewFolderBtn.addEventListener("click", () => {
+  newFolderModal.showModal();
+});
+
+closeNewFolderBtn.addEventListener("click", () => {
+  newFolderModal.close();
+});
