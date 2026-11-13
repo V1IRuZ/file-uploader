@@ -1,0 +1,14 @@
+<dialog id="new-folder" data-open="<%= openNewFolderModal ? 'true' : 'false' %>">
+  <form action="/folders/new" method="post" class="form">
+    <h2>ADD NEW FOLDER</h2>
+    <%- include('../errors', {errors: errors}) %>
+    <div class="input">
+      <label for="new-folder">NAME</label>
+      <input type="text" name="newFolder" required minlength="1" maxlength="50">
+    </div>
+    <div class="btns">
+      <button type="submit">SUBMIT</button>
+      <button type="button" id="close-new-folder">CLOSE</button>
+    </div>
+  </form>
+</dialog>
