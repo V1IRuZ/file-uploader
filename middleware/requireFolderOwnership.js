@@ -2,11 +2,10 @@ import { prisma } from "../lib/prisma.js";
 import { CustomNotFoundError } from "../errors/CustomNotFoundError.js";
 
 async function requireFolderOwnership(req, res, next) {
-  console.log(req.params);
   try {
     const folder = await prisma.folder.findFirst({
       where: {
-        id: Number(req.params.id),
+        id: Number(req.params.folderId),
         userId: req.user.id,
       },
       include: {
@@ -14,8 +13,6 @@ async function requireFolderOwnership(req, res, next) {
         files: true,
       },
     });
-
-    console.log(folder);
 
     if (!folder) {
       throw new CustomNotFoundError("Folder Not Found");
