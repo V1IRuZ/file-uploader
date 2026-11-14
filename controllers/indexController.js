@@ -16,22 +16,28 @@ async function getHome(req, res) {
     const user = await prisma.user.findFirst({
       where: {
         id: id,
+      },
+      include: {
         folders: {
-          some: { parentFolder: null },
+          where: {
+            parentFolderId: null,
+          },
         },
         files: {
-          some: { folder: null },
+          where: {
+            folderId: null,
+          },
         },
       },
-      include: { folders: true, files: true },
     });
-
+    
     return res.render("index", {
       folders: user.folders,
       files: user.files,
       confirmMessage: confirmMessage,
       loginMessage: loginMessage,
       errors: null,
+      newFolderPath: "/folders/new",
       openNewFolderModal: false,
     });
   }
@@ -42,6 +48,7 @@ async function getHome(req, res) {
     confirmMessage: confirmMessage,
     loginMessage: loginMessage,
     errors: null,
+    newFolderPath: "/folders/new",
     openNewFolderModal: false,
   });
 }
