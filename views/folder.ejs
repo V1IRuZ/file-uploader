@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= currentFolder.name %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <div class="page">
+    <%- include('partials/header') %>
+    <main class="content">
+      <% if (locals.confirmMessage) { %>
+      <div class="confirm-msg">
+        <p><%= confirmMessage %></p>
+      </div>
+      <% } %>
+      <div class="folder-location">
+        <div class="return">
+          <a href="<%= returnPath %>">
+            <img src="/icons/return.svg" alt="">
+            <span>RETURN</span>
+          </a>
+        </div>
+        <div class="folder-name">
+          <img src="/icons/folder.svg" alt="">
+          <span><%= currentFolder.name %></span>
+        </div>
+      </div>
+      <%- include('partials/dashboard', { newFolderPath: newFolderPath, openNewFolderModal: openNewFolderModal, folders: folders, files: files }) %>
+    </main>
+    <%- include('partials/footer') %>
+  </div>
+</body>
+
+</html>
