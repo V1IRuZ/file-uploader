@@ -40,9 +40,14 @@ function getFolder(req, res) {
   const confirmMessage = req.session.confirmMessage;
   const { folderId } = req.params;
 
+  const returnPath = req.folder.parentFolderId
+    ? `/folders/${req.folder.parentFolderId}`
+    : "/";
+
   delete req.session.confirmMessage;
 
   res.render("folder", {
+    returnPath: returnPath,
     currentFolder: req.folder,
     folders: req.folder.subfolders,
     files: req.folder.files,
