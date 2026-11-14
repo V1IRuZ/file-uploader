@@ -4,14 +4,41 @@ import { validationResult, matchedData } from "express-validator";
 import { prisma } from "../lib/prisma.js";
 import { validateRegister } from "../lib/validators.js";
 
-function getHome(req, res) {
+async function getHome(req, res) {
   const loginMessage = req.session.messages?.[0];
   const confirmMessage = req.session.confirmMessage;
 
   delete req.session.messages;
   delete req.session.confirmMessage;
 
+  if (req.user) {
+    const { id } = req.user;
+    const user = await prisma.user.findFirst({
+      where: {
+        id: id,
+        folders: {
+          some: { parentFolder: null },
+        },
+        files: {
+          some: { folder: null },
+        },
+      },
+      include: { folders: true, files: true },
+    });
+
+    return res.render("index", {
+      folders: user.folders,
+      files: user.files,
+      confirmMessage: confirmMessage,
+      loginMessage: loginMessage,
+      errors: null,
+      openNewFolderModal: false,
+    });
+  }
+
   res.render("index", {
+    folders: null,
+    files: null,
     confirmMessage: confirmMessage,
     loginMessage: loginMessage,
     errors: null,

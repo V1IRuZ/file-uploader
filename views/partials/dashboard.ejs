@@ -1,13 +1,15 @@
 <div class="dashboard">
-  <h2>WELCOME BACK <%= currentUser.username %></h2>
   <div class="options">
     <button id="open-upload">UPLOAD FILE</button>
     <%- include('modals/uploadFile') %>
     <button id="open-new-folder">ADD FOLDER</button>
     <%- include('modals/newFolder', { openNewFolderModal: openNewFolderModal, errors: errors }) %>
   </div>
+  <% if (folders.length <= 0 && files.length <= 0) { %>
+  <h1>FOLDER IS EMPTY</h1>
+  <% } else { %>
   <ul class="folders">
-    <% currentUser.folders.map((folder) => { %>
+    <% folders.map((folder) => { %>
     <li class="folder">
       <a href="/folders/<%= folder.id %>">
         <img src="/icons/folder.svg" alt="">
@@ -20,7 +22,7 @@
     <% }) %>
   </ul>
   <ul class="files">
-    <% currentUser.files.map((file) => { %>
+    <% files.map((file) => { %>
     <li class="file">
       <a href="/files/<%= file.id %>">
         <img src="/icons/file.svg" alt="">
@@ -32,6 +34,7 @@
     </li>
     <% }) %>
   </ul>
+  <% } %>
 </div>
 
 <script src="/js/dashboardModals.js" defer></script>
