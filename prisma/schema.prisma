@@ -42,8 +42,8 @@ model Folder {
   userId          Int
   modifiedAt      DateTime @updatedAt
   user            User     @relation(fields: [userId], references: [id])
-  parentFolderInt Int?
-  parentFolder    Folder?  @relation("FolderHierarchy", fields: [parentFolderInt], references: [id])
+  parentFolderId Int?
+  parentFolder    Folder?  @relation("FolderHierarchy", fields: [parentFolderId], references: [id])
   subfolders      Folder[] @relation("FolderHierarchy")
   files           File[]
 }
