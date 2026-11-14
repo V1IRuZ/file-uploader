@@ -357,6 +357,23 @@ INDEX
   align-items: center;
   gap: 4px;
 }
+/*-----------------------
+FOLDER
+-----------------------*/
+
+.folder-location {
+  display: flex;
+  font-size: 1.5rem;
+  gap: 24px;
+  padding: 16px;
+}
+
+.folder-name,
+.return a {
+  display: flex;
+  gap: 8px;
+  text-wrap: nowrap;
+}
 
 /*-----------------------
 MODALS
