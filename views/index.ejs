@@ -19,7 +19,7 @@
       <% } %>
       <% if (locals.currentUser) { %>
       <h2>WELCOME BACK <%= currentUser.username %></h2>
-      <%- include('partials/dashboard', { openNewFolderModal: openNewFolderModal, folders: folders, files: files }) %>
+      <%- include('partials/dashboard', { newFolderPath: newFolderPath, openNewFolderModal: openNewFolderModal, folders: folders, files: files }) %>
       <% } else { %>
       <form action="/log-in" method="post" class="form log-in">
         <% if (locals.loginMessage) { %>
