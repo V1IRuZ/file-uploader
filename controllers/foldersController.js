@@ -16,25 +16,41 @@ const postCreateFolder = [
 
     const { newFolder } = matchedData(req);
     const { id } = req.user;
+    const { folderId } = req.params;
+    const parentFolderId = folderId ? Number(folderId) : null;
 
     try {
-      await prisma.user.update({
-        where: { id: id },
+      await prisma.folder.create({
         data: {
-          folders: {
-            create: { name: newFolder },
-          },
+          userId: id,
+          name: newFolder,
+          parentFolderId: parentFolderId,
         },
-        include: { folders: true },
       });
 
       req.session.confirmMessage = "Folder created successfully.";
       res.redirect("/");
     } catch (error) {
-      console.error(error);
       next(error);
     }
   },
 ];
 
-export { postCreateFolder };
+function getFolder(req, res) {
+  const confirmMessage = req.session.confirmMessage;
+  const { folderId } = req.params;
+
+  delete req.session.confirmMessage;
+
+  res.render("folder", {
+    currentFolder: req.folder,
+    folders: req.folder.subfolders,
+    files: req.folder.files,
+    confirmMessage: confirmMessage,
+    errors: null,
+    newFolderPath: `/folders/${folderId}/new`,
+    openNewFolderModal: false,
+  });
+}
+
+export { postCreateFolder, getFolder };
