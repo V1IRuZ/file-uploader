@@ -2,6 +2,7 @@ import { prisma } from "../lib/prisma.js";
 import { validationResult, matchedData } from "express-validator";
 import { validateFolderName } from "../lib/validators.js";
 import { CustomNotFoundError } from "../errors/CustomNotFoundError.js";
+import { getFolderRedirectPath } from "../lib/helpers.js";
 
 const postCreateFolder = [
   validateFolderName,
@@ -31,11 +32,8 @@ const postCreateFolder = [
 
       req.session.confirmMessage = "Folder created successfully.";
 
-      if (parentFolderId) {
-        res.redirect(`/folders/${folderId}`);
-      } else {
-        res.redirect("/");
-      }
+      const path = getFolderRedirectPath(folderId);
+      res.redirect(path);
     } catch (error) {
       next(error);
     }
