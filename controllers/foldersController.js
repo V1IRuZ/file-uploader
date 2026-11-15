@@ -1,10 +1,11 @@
 import { prisma } from "../lib/prisma.js";
 import { validationResult, matchedData } from "express-validator";
 import { validateFolderName } from "../lib/validators.js";
+import { CustomNotFoundError } from "../errors/CustomNotFoundError.js";
 
 const postCreateFolder = [
   validateFolderName,
-  async (req, res) => {
+  async (req, res, next) => {
     const errors = validationResult(req);
 
     if (!errors.isEmpty()) {
@@ -38,7 +39,40 @@ const postCreateFolder = [
 
 const postEditFolder = [
   validateFolderName,
-]
+  async (req, res, next) => {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      const { folderId } = req.params;
+
+      return res.status(400).render("folder", {
+        errors: errors.array(),
+        openNewFolderModal: false,
+        openEditFolderModal: true,
+        editFolderPath: `/folders/${folderId}/edit`,
+      });
+    }
+
+    const { folder } = matchedData(req);
+    const { folderId } = req.params;
+
+    try {
+      await prisma.folder.update({
+        where: {
+          id: Number(folderId),
+        },
+        data: {
+          name: folder,
+        },
+      });
+
+      req.session.confirmMessage = "Folder name changed.";
+      res.redirect(`/folders/${folderId}`);
+    } catch (error) {
+      next(error);
+    }
+  },
+];
 
 function getFolder(req, res) {
   const confirmMessage = req.session.confirmMessage;
@@ -58,8 +92,10 @@ function getFolder(req, res) {
     confirmMessage: confirmMessage,
     errors: null,
     newFolderPath: `/folders/${folderId}/new`,
+    editFolderPath: `/folders/${folderId}/edit`,
     openNewFolderModal: false,
+    openEditFolderModal: false,
   });
 }
 
-export { postCreateFolder, getFolder };
+export { postCreateFolder, getFolder, postEditFolder };
