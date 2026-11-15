@@ -1,0 +1,14 @@
+<dialog id="edit-folder" data-open="<%= openEditFolderModal ? 'true' : 'false' %>">
+  <form action="<%= editFolderPath %>" method="post" class="form">
+    <h2>EDIT FOLDER NAME</h2>
+    <%- include('../errors', {errors: errors}) %>
+    <div class="input">
+      <label for="edit-folder">NAME</label>
+      <input type="text" name="folder" id="edit-folder" required minlength="1" maxlength="50">
+    </div>
+    <div class="btns">
+      <button type="submit">SUBMIT</button>
+      <button type="button" id="close-edit-folder">CLOSE</button>
+    </div>
+  </form>
+</dialog>
