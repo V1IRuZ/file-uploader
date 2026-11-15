@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= currentFolder.name %></title>
   <link rel="stylesheet" href="/styles.css">
+  <script src="/js/folderModals.js" defer></script>
 </head>
 
 <body>
@@ -28,6 +29,11 @@
           <img src="/icons/folder.svg" alt="">
           <span><%= currentFolder.name %></span>
         </div>
+        <button id="open-edit-folder" class="edit-folder">
+          <img src="/icons/edit.svg" alt="">
+          <span>EDIT</span>
+        </button>
+        <%- include('partials/modals/editFolder', { openEditFolderModal: openEditFolderModal, editFolderPath: editFolderPath }) %>
       </div>
       <%- include('partials/dashboard', { newFolderPath: newFolderPath, openNewFolderModal: openNewFolderModal, folders: folders, files: files }) %>
     </main>
