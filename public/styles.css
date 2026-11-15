@@ -369,10 +369,16 @@ FOLDER
 }
 
 .folder-name,
-.return a {
+.return a,
+.edit-folder {
   display: flex;
   gap: 8px;
   text-wrap: nowrap;
+}
+
+.edit-folder {
+  color: var(--white);
+  background-color: var(--black);
 }
 
 /*-----------------------
