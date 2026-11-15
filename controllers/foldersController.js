@@ -2,7 +2,7 @@ import { prisma } from "../lib/prisma.js";
 import { validationResult, matchedData } from "express-validator";
 import { validateFolderName } from "../lib/validators.js";
 import { CustomNotFoundError } from "../errors/CustomNotFoundError.js";
-import { getFolderRedirectPath } from "../lib/helpers.js";
+import { getFolderRedirectPath, getCurrentTemplate } from "../lib/helpers.js";
 
 const postCreateFolder = [
   validateFolderName,
@@ -10,9 +10,25 @@ const postCreateFolder = [
     const errors = validationResult(req);
 
     if (!errors.isEmpty()) {
-      return res.status(400).render("index", {
-        errors: errors.array(),
+      const { folderId } = req.params;
+      const newPath = getFolderRedirectPath(folderId, "new");
+      const editPath = getFolderRedirectPath(folderId, "edit");
+      const template = getCurrentTemplate(folderId);
+
+      const dashboardModals = {
+        newFolderPath: newPath,
         openNewFolderModal: true,
+      };
+
+      const folderModals = {
+        editFolderPath: editPath,
+        openEditFolderModal: false,
+      };
+
+      return res.status(400).render(template, {
+        dashboardModals: dashboardModals,
+        folderModals: folderModals,
+        errors: errors.array(),
       });
     }
 
@@ -32,7 +48,7 @@ const postCreateFolder = [
 
       req.session.confirmMessage = "Folder created successfully.";
 
-      const path = getFolderRedirectPath(folderId);
+      const path = getFolderRedirectPath(folderId, null);
       res.redirect(path);
     } catch (error) {
       next(error);
@@ -47,12 +63,23 @@ const postEditFolder = [
 
     if (!errors.isEmpty()) {
       const { folderId } = req.params;
+      const newPath = getFolderRedirectPath(folderId, "new");
+      const editPath = getFolderRedirectPath(folderId, "edit");
+
+      const dashboardModals = {
+        newFolderPath: newPath,
+        openNewFolderModal: false,
+      };
+
+      const folderModals = {
+        editFolderPath: editPath,
+        openEditFolderModal: true,
+      };
 
       return res.status(400).render("folder", {
+        dashboardModals: dashboardModals,
+        folderModals: folderModals,
         errors: errors.array(),
-        openNewFolderModal: false,
-        openEditFolderModal: true,
-        editFolderPath: `/folders/${folderId}/edit`,
       });
     }
 
@@ -70,7 +97,9 @@ const postEditFolder = [
       });
 
       req.session.confirmMessage = "Folder name changed.";
-      res.redirect(`/folders/${folderId}`);
+
+      const redirectPath = getFolderRedirectPath(folderId, null);
+      res.redirect(redirectPath);
     } catch (error) {
       next(error);
     }
@@ -80,10 +109,22 @@ const postEditFolder = [
 function getFolder(req, res) {
   const confirmMessage = req.session.confirmMessage;
   const { folderId } = req.params;
+  const newPath = getFolderRedirectPath(folderId, "new");
+  const editPath = getFolderRedirectPath(folderId, "edit");
 
   const returnPath = req.folder.parentFolderId
     ? `/folders/${req.folder.parentFolderId}`
     : "/";
+
+  const dashboardModals = {
+    newFolderPath: newPath,
+    openNewFolderModal: false,
+  };
+
+  const folderModals = {
+    editFolderPath: editPath,
+    openEditFolderModal: false,
+  };
 
   delete req.session.confirmMessage;
 
@@ -93,11 +134,9 @@ function getFolder(req, res) {
     folders: req.folder.subfolders,
     files: req.folder.files,
     confirmMessage: confirmMessage,
+    dashboardModals: dashboardModals,
+    folderModals: folderModals,
     errors: null,
-    newFolderPath: `/folders/${folderId}/new`,
-    editFolderPath: `/folders/${folderId}/edit`,
-    openNewFolderModal: false,
-    openEditFolderModal: false,
   });
 }
 

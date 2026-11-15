@@ -8,6 +8,11 @@ async function getHome(req, res) {
   const loginMessage = req.session.messages?.[0];
   const confirmMessage = req.session.confirmMessage;
 
+  const dashboardModals = {
+    newFolderPath: "/folders/new",
+    openNewFolderModal: false,
+  };
+
   delete req.session.messages;
   delete req.session.confirmMessage;
 
@@ -30,15 +35,14 @@ async function getHome(req, res) {
         },
       },
     });
-    
+
     return res.render("index", {
       folders: user.folders,
       files: user.files,
       confirmMessage: confirmMessage,
       loginMessage: loginMessage,
+      dashboardModals: dashboardModals,
       errors: null,
-      newFolderPath: "/folders/new",
-      openNewFolderModal: false,
     });
   }
 
@@ -48,8 +52,7 @@ async function getHome(req, res) {
     confirmMessage: confirmMessage,
     loginMessage: loginMessage,
     errors: null,
-    newFolderPath: "/folders/new",
-    openNewFolderModal: false,
+    dashboardModals: dashboardModals,
   });
 }
 

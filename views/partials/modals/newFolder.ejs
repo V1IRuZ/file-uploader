@@ -1,5 +1,5 @@
-<dialog id="new-folder" data-open="<%= openNewFolderModal ? 'true' : 'false' %>">
-  <form action="<%= newFolderPath %>" method="post" class="form">
+<dialog id="new-folder" data-open="<%= dashboardModals.openNewFolderModal ? 'true' : 'false' %>">
+  <form action="<%= dashboardModals.newFolderPath %>" method="post" class="form">
     <h2>ADD NEW FOLDER</h2>
     <%- include('../errors', {errors: errors}) %>
     <div class="input">

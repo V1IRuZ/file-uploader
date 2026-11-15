@@ -1,5 +1,5 @@
-<dialog id="edit-folder" data-open="<%= openEditFolderModal ? 'true' : 'false' %>">
-  <form action="<%= editFolderPath %>" method="post" class="form">
+<dialog id="edit-folder" data-open="<%= folderModals.openEditFolderModal ? 'true' : 'false' %>">
+  <form action="<%= folderModals.editFolderPath %>" method="post" class="form">
     <h2>EDIT FOLDER NAME</h2>
     <%- include('../errors', {errors: errors}) %>
     <div class="input">

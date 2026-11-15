@@ -3,7 +3,7 @@
     <button id="open-upload">UPLOAD FILE</button>
     <%- include('modals/uploadFile') %>
     <button id="open-new-folder">ADD FOLDER</button>
-    <%- include('modals/newFolder', { newFolderPath: newFolderPath, openNewFolderModal: openNewFolderModal, errors: errors }) %>
+    <%- include('modals/newFolder', { dashboardModals: dashboardModals, errors: errors }) %>
   </div>
   <% if (folders.length <= 0 && files.length <= 0) { %>
   <h1>FOLDER IS EMPTY</h1>
