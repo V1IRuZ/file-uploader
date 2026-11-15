@@ -1,9 +1,9 @@
 import { prisma } from "../lib/prisma.js";
 import { validationResult, matchedData } from "express-validator";
-import { validateNewFolder } from "../lib/validators.js";
+import { validateFolderName } from "../lib/validators.js";
 
 const postCreateFolder = [
-  validateNewFolder,
+  validateFolderName,
   async (req, res) => {
     const errors = validationResult(req);
 
@@ -14,7 +14,7 @@ const postCreateFolder = [
       });
     }
 
-    const { newFolder } = matchedData(req);
+    const { folder } = matchedData(req);
     const { id } = req.user;
     const { folderId } = req.params;
     const parentFolderId = folderId ? Number(folderId) : null;
@@ -23,7 +23,7 @@ const postCreateFolder = [
       await prisma.folder.create({
         data: {
           userId: id,
-          name: newFolder,
+          name: folder,
           parentFolderId: parentFolderId,
         },
       });
@@ -35,6 +35,10 @@ const postCreateFolder = [
     }
   },
 ];
+
+const postEditFolder = [
+  validateFolderName,
+]
 
 function getFolder(req, res) {
   const confirmMessage = req.session.confirmMessage;
