@@ -30,7 +30,12 @@ const postCreateFolder = [
       });
 
       req.session.confirmMessage = "Folder created successfully.";
-      res.redirect("/");
+
+      if (parentFolderId) {
+        res.redirect(`/folders/${folderId}`);
+      } else {
+        res.redirect("/");
+      }
     } catch (error) {
       next(error);
     }
