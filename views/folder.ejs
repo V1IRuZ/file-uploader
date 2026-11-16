@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= currentFolder.name %></title>
+  <title><%= folder.data.name %></title>
   <link rel="stylesheet" href="/styles.css">
   <script src="/js/folderModals.js" defer></script>
 </head>
@@ -20,14 +20,14 @@
       <% } %>
       <div class="folder-location">
         <div class="return">
-          <a href="<%= returnPath %>">
+          <a href="<%= folder.returnPath %>">
             <img src="/icons/return.svg" alt="">
             <span>RETURN</span>
           </a>
         </div>
         <div class="folder-name">
           <img src="/icons/folder.svg" alt="">
-          <span><%= currentFolder.name %></span>
+          <span><%= folder.data.name %></span>
         </div>
         <button id="open-edit-folder" class="edit-folder">
           <img src="/icons/edit.svg" alt="">
@@ -35,7 +35,7 @@
         </button>
         <%- include('partials/modals/editFolder', { folderModals: folderModals }) %>
       </div>
-      <%- include('partials/dashboard', { dashboardModals: dashboardModals, folders: folders, files: files }) %>
+      <%- include('partials/dashboard', { dashboardModals: dashboardModals, folder: folder }) %>
     </main>
     <%- include('partials/footer') %>
   </div>

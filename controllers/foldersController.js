@@ -2,7 +2,11 @@ import { prisma } from "../lib/prisma.js";
 import { validationResult, matchedData } from "express-validator";
 import { validateFolderName } from "../lib/validators.js";
 import { CustomNotFoundError } from "../errors/CustomNotFoundError.js";
-import { getFolderRedirectPath, getCurrentTemplate } from "../lib/helpers.js";
+import {
+  getFolderRedirectPath,
+  getCurrentTemplate,
+  getFolderData,
+} from "../lib/helpers.js";
 
 const postCreateFolder = [
   validateFolderName,
@@ -11,9 +15,11 @@ const postCreateFolder = [
 
     if (!errors.isEmpty()) {
       const { folderId } = req.params;
+      const { id } = req.user;
       const newPath = getFolderRedirectPath(folderId, "new");
       const editPath = getFolderRedirectPath(folderId, "edit");
       const template = getCurrentTemplate(folderId);
+      const folder = await getFolderData(id, folderId, req.folder);
 
       const dashboardModals = {
         newFolderPath: newPath,
@@ -26,6 +32,7 @@ const postCreateFolder = [
       };
 
       return res.status(400).render(template, {
+        folder: folder,
         dashboardModals: dashboardModals,
         folderModals: folderModals,
         errors: errors.array(),
@@ -63,8 +70,10 @@ const postEditFolder = [
 
     if (!errors.isEmpty()) {
       const { folderId } = req.params;
+      const { id } = req.user;
       const newPath = getFolderRedirectPath(folderId, "new");
       const editPath = getFolderRedirectPath(folderId, "edit");
+      const folder = await getFolderData(id, folderId, req.folder);
 
       const dashboardModals = {
         newFolderPath: newPath,
@@ -77,6 +86,7 @@ const postEditFolder = [
       };
 
       return res.status(400).render("folder", {
+        folder: folder,
         dashboardModals: dashboardModals,
         folderModals: folderModals,
         errors: errors.array(),
@@ -106,15 +116,13 @@ const postEditFolder = [
   },
 ];
 
-function getFolder(req, res) {
+async function getFolder(req, res) {
   const confirmMessage = req.session.confirmMessage;
   const { folderId } = req.params;
+  const { id } = req.user;
   const newPath = getFolderRedirectPath(folderId, "new");
   const editPath = getFolderRedirectPath(folderId, "edit");
-
-  const returnPath = req.folder.parentFolderId
-    ? `/folders/${req.folder.parentFolderId}`
-    : "/";
+  const folder = await getFolderData(id, folderId, req.folder);
 
   const dashboardModals = {
     newFolderPath: newPath,
@@ -129,10 +137,7 @@ function getFolder(req, res) {
   delete req.session.confirmMessage;
 
   res.render("folder", {
-    returnPath: returnPath,
-    currentFolder: req.folder,
-    folders: req.folder.subfolders,
-    files: req.folder.files,
+    folder: folder,
     confirmMessage: confirmMessage,
     dashboardModals: dashboardModals,
     folderModals: folderModals,

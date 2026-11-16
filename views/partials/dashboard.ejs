@@ -5,11 +5,11 @@
     <button id="open-new-folder">ADD FOLDER</button>
     <%- include('modals/newFolder', { dashboardModals: dashboardModals, errors: errors }) %>
   </div>
-  <% if (folders.length <= 0 && files.length <= 0) { %>
+  <% if (folder.data.subfolders.length <= 0 && folder.data.files.length <= 0) { %>
   <h1>FOLDER IS EMPTY</h1>
   <% } else { %>
   <ul class="folders">
-    <% folders.map((folder) => { %>
+    <% folder.data.subfolders.map((folder) => { %>
     <li class="folder">
       <a href="/folders/<%= folder.id %>">
         <img src="/icons/folder.svg" alt="">
@@ -22,7 +22,7 @@
     <% }) %>
   </ul>
   <ul class="files">
-    <% files.map((file) => { %>
+    <% folder.data.files.map((file) => { %>
     <li class="file">
       <a href="/files/<%= file.id %>">
         <img src="/icons/file.svg" alt="">

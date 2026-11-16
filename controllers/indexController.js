@@ -3,6 +3,7 @@ import { CustomNotFoundError } from "../errors/CustomNotFoundError.js";
 import { validationResult, matchedData } from "express-validator";
 import { prisma } from "../lib/prisma.js";
 import { validateRegister } from "../lib/validators.js";
+import { getFolderData } from "../lib/helpers.js";
 
 async function getHome(req, res) {
   const loginMessage = req.session.messages?.[0];
@@ -18,37 +19,19 @@ async function getHome(req, res) {
 
   if (req.user) {
     const { id } = req.user;
-    const user = await prisma.user.findFirst({
-      where: {
-        id: id,
-      },
-      include: {
-        folders: {
-          where: {
-            parentFolderId: null,
-          },
-        },
-        files: {
-          where: {
-            folderId: null,
-          },
-        },
-      },
-    });
+    const folder = await getFolderData(id, null, null);
 
     return res.render("index", {
-      folders: user.folders,
-      files: user.files,
       confirmMessage: confirmMessage,
       loginMessage: loginMessage,
+      folder: folder,
       dashboardModals: dashboardModals,
       errors: null,
     });
   }
 
   res.render("index", {
-    folders: null,
-    files: null,
+    folder: null,
     confirmMessage: confirmMessage,
     loginMessage: loginMessage,
     errors: null,
