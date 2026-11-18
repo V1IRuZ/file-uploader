@@ -18,6 +18,7 @@ const postCreateFolder = [
       const { id } = req.user;
       const newPath = getFolderRedirectPath(folderId, "new");
       const editPath = getFolderRedirectPath(folderId, "edit");
+      const deletePath = getFolderRedirectPath(folderId, "delete");
       const template = getCurrentTemplate(folderId);
       const folder = await getFolderData(id, folderId, req.folder);
 
@@ -29,6 +30,7 @@ const postCreateFolder = [
       const folderModals = {
         editFolderPath: editPath,
         openEditFolderModal: false,
+        deleteFolderPath: deletePath,
       };
 
       return res.status(400).render(template, {
@@ -73,6 +75,7 @@ const postEditFolder = [
       const { id } = req.user;
       const newPath = getFolderRedirectPath(folderId, "new");
       const editPath = getFolderRedirectPath(folderId, "edit");
+      const deletePath = getFolderRedirectPath(folderId, "delete");
       const folder = await getFolderData(id, folderId, req.folder);
 
       const dashboardModals = {
@@ -83,6 +86,7 @@ const postEditFolder = [
       const folderModals = {
         editFolderPath: editPath,
         openEditFolderModal: true,
+        deleteFolderPath: deletePath,
       };
 
       return res.status(400).render("folder", {
@@ -116,12 +120,37 @@ const postEditFolder = [
   },
 ];
 
+async function postDeleteFolder(req, res) {
+  const { folderId } = req.params;
+
+  await prisma.$transaction(async (tx) => {
+    await tx.folder.updateMany({
+      where: { parentFolderId: Number(folderId) },
+      data: { parentFolderId: null },
+    });
+
+    await tx.file.updateMany({
+      where: { folderId: Number(folderId) },
+      data: { folderId: null },
+    });
+
+    await tx.folder.delete({
+      where: { id: Number(folderId) },
+    });
+  });
+
+  req.session.confirmMessage = "Folder successfully deleted.";
+
+  res.redirect("/");
+}
+
 async function getFolder(req, res) {
   const confirmMessage = req.session.confirmMessage;
   const { folderId } = req.params;
   const { id } = req.user;
   const newPath = getFolderRedirectPath(folderId, "new");
   const editPath = getFolderRedirectPath(folderId, "edit");
+  const deletePath = getFolderRedirectPath(folderId, "delete");
   const folder = await getFolderData(id, folderId, req.folder);
 
   const dashboardModals = {
@@ -132,6 +161,7 @@ async function getFolder(req, res) {
   const folderModals = {
     editFolderPath: editPath,
     openEditFolderModal: false,
+    deleteFolderPath: deletePath,
   };
 
   delete req.session.confirmMessage;
@@ -145,4 +175,4 @@ async function getFolder(req, res) {
   });
 }
 
-export { postCreateFolder, getFolder, postEditFolder };
+export { postCreateFolder, getFolder, postEditFolder, postDeleteFolder };

@@ -25,5 +25,11 @@ foldersRouter.post(
   requireFolderOwnership,
   foldersController.postEditFolder,
 );
+foldersRouter.post(
+  "/:folderId/delete",
+  validateFolderId,
+  requireFolderOwnership,
+  foldersController.postDeleteFolder,
+);
 
 export { foldersRouter };
