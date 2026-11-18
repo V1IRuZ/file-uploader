@@ -370,13 +370,15 @@ FOLDER
 
 .folder-name,
 .return a,
-.edit-folder {
+.edit-folder,
+.delete-folder {
   display: flex;
   gap: 8px;
   text-wrap: nowrap;
 }
 
-.edit-folder {
+.edit-folder,
+.delete-folder {
   color: var(--white);
   background-color: var(--black);
 }
