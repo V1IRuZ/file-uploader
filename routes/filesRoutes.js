@@ -1,8 +1,7 @@
 import { Router } from "express";
-import multer from "multer";
+import upload from "../lib/multer.js";
 import * as filesController from "../controllers/filesController.js";
 
-const upload = multer({ dest: "uploads/" });
 const filesRouter = Router();
 
 filesRouter.get("/", (req, res) => res.redirect("/"));
