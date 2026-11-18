@@ -33,7 +33,12 @@
           <img src="/icons/edit.svg" alt="">
           <span>EDIT</span>
         </button>
+        <button id="open-delete-folder" class="delete-folder">
+          <img src="/icons/delete.svg" alt="">
+          <span>DELETE</span>
+        </button>
         <%- include('partials/modals/editFolder', { folderModals: folderModals }) %>
+        <%- include('partials/modals/deleteFolder', { folderModals: folderModals }) %>
       </div>
       <%- include('partials/dashboard', { dashboardModals: dashboardModals, folder: folder }) %>
     </main>
