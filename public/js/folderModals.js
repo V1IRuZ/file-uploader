@@ -13,3 +13,15 @@ openEditFolderBtn.addEventListener("click", () => {
 closeEditFolderBtn.addEventListener("click", () => {
   editFolderModal.close();
 });
+
+const deleteFolderModal = document.querySelector("#delete-folder");
+const openDeleteFolderBtn = document.querySelector("#open-delete-folder");
+const closeDeleteFolderBtn = document.querySelector("#close-delete-folder");
+
+openDeleteFolderBtn.addEventListener("click", () => {
+  deleteFolderModal.showModal();
+});
+
+closeDeleteFolderBtn.addEventListener("click", () => {
+  deleteFolderModal.close();
+});
