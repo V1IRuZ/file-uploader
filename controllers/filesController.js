@@ -6,7 +6,7 @@ import {
   getUploadRedirectPath,
 } from "../lib/helpers.js";
 
-async function postUpload(req, res) {
+async function postUpload(req, res, next) {
   const { id } = req.user;
   const folderId = req.params.folderId ? Number(req.params.folderId) : null;
 
@@ -39,22 +39,25 @@ async function postUpload(req, res) {
     });
   }
 
-  await prisma.file.create({
-    data: {
-      userId: id,
-      folderId: folderId,
-      filename: req.file.filename,
-      originalName: req.file.originalname,
-      storagePath: req.file.path,
-      size: req.file.size,
-      mimeType: req.file.mimetype,
-    },
-  });
+  try {
+    await prisma.file.create({
+      data: {
+        userId: id,
+        folderId: folderId,
+        filename: req.file.filename,
+        originalName: req.file.originalname,
+        storagePath: req.file.path,
+        size: req.file.size,
+        mimeType: req.file.mimetype,
+      },
+    });
+    const path = getFolderRedirectPath(folderId, null);
 
-  const path = getFolderRedirectPath(folderId, null);
-
-  req.session.confirmMessage = "File Uploaded!";
-  res.redirect(path);
+    req.session.confirmMessage = "File Uploaded!";
+    res.redirect(path);
+  } catch (error) {
+    next(error);
+  }
 }
 
 export { postUpload };
