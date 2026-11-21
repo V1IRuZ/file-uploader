@@ -1,31 +1,54 @@
 import { prisma } from "../lib/prisma.js";
+import { getCurrentTemplate, getFolderRedirectPath } from "../lib/helpers.js";
 
 async function postUpload(req, res) {
   const { id } = req.user;
+  const folderId = req.params.folderId ? Number(req.params.folderId) : null;
 
   if (!req.file) {
-    return res.redirect("/");
+    const newPath = getFolderRedirectPath(folderId, "new");
+    const editPath = getFolderRedirectPath(folderId, "edit");
+    const deletePath = getFolderRedirectPath(folderId, "delete");
+    const template = getCurrentTemplate(folderId);
+    const folder = await getFolderData(id, folderId, req.folder);
+
+    const dashboardModals = {
+      newFolderPath: newPath,
+      openNewFolderModal: false,
+    };
+
+    const folderModals = {
+      editFolderPath: editPath,
+      openEditFolderModal: false,
+      deleteFolderPath: deletePath,
+    };
+
+    return res.status(400).render(template, {
+      folder: folder,
+      dashboardModals: dashboardModals,
+      folderModals: folderModals,
+      errors: [{ msg: "Select a file and submit it" }],
+    });
   }
 
-  await prisma.user.update({
-    where: { id: id },
+  await prisma.file.create({
     data: {
-      files: {
-        create: {
-          filename: req.file.filename,
-          originalName: req.file.originalname,
-          storagePath: req.file.path,
-          size: req.file.size,
-          mimeType: req.file.mimetype,
-        },
-      },
+      userId: id,
+      folderId: folderId,
+      filename: req.file.filename,
+      originalName: req.file.originalname,
+      storagePath: req.file.path,
+      size: req.file.size,
+      mimeType: req.file.mimetype,
     },
-    include: { files: true },
   });
 
+  const path = getFolderRedirectPath(folderId, null);
+
   console.log(req.file);
+
   req.session.confirmMessage = "File Uploaded!";
-  res.redirect("/");
+  res.redirect(path);
 }
 
 export { postUpload };
