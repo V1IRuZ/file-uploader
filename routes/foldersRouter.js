@@ -1,7 +1,9 @@
 import { Router } from "express";
 import * as foldersController from "../controllers/foldersController.js";
+import * as filesController from "../controllers/filesController.js";
 import { requireFolderOwnership } from "../middleware/requireFolderOwnership.js";
 import { validateFolderId } from "../middleware/validateFolderId.js";
+import upload from "../lib/multer.js";
 
 const foldersRouter = Router();
 
@@ -30,6 +32,13 @@ foldersRouter.post(
   validateFolderId,
   requireFolderOwnership,
   foldersController.postDeleteFolder,
+);
+foldersRouter.post(
+  "/:folderId/upload",
+  validateFolderId,
+  requireFolderOwnership,
+  upload.single("uploaded_file"),
+  filesController.postUpload,
 );
 
 export { foldersRouter };

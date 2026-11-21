@@ -4,6 +4,7 @@ import { validateFolderName } from "../lib/validators.js";
 import { CustomNotFoundError } from "../errors/CustomNotFoundError.js";
 import {
   getFolderRedirectPath,
+  getUploadRedirectPath,
   getCurrentTemplate,
   getFolderData,
 } from "../lib/helpers.js";
@@ -19,10 +20,13 @@ const postCreateFolder = [
       const newPath = getFolderRedirectPath(folderId, "new");
       const editPath = getFolderRedirectPath(folderId, "edit");
       const deletePath = getFolderRedirectPath(folderId, "delete");
+      const uploadPath = getUploadRedirectPath(folderId);
       const template = getCurrentTemplate(folderId);
       const folder = await getFolderData(id, folderId, req.folder);
 
       const dashboardModals = {
+        uploadFilePath: uploadPath,
+        openUploadFileModal: false,
         newFolderPath: newPath,
         openNewFolderModal: true,
       };
@@ -76,9 +80,12 @@ const postEditFolder = [
       const newPath = getFolderRedirectPath(folderId, "new");
       const editPath = getFolderRedirectPath(folderId, "edit");
       const deletePath = getFolderRedirectPath(folderId, "delete");
+      const uploadPath = getUploadRedirectPath(folderId);
       const folder = await getFolderData(id, folderId, req.folder);
 
       const dashboardModals = {
+        uploadFilePath: uploadPath,
+        openUploadFileModal: false,
         newFolderPath: newPath,
         openNewFolderModal: false,
       };
@@ -151,9 +158,12 @@ async function getFolder(req, res) {
   const newPath = getFolderRedirectPath(folderId, "new");
   const editPath = getFolderRedirectPath(folderId, "edit");
   const deletePath = getFolderRedirectPath(folderId, "delete");
+  const uploadPath = getUploadRedirectPath(folderId);
   const folder = await getFolderData(id, folderId, req.folder);
 
   const dashboardModals = {
+    uploadFilePath: uploadPath,
+    openUploadFileModal: false,
     newFolderPath: newPath,
     openNewFolderModal: false,
   };

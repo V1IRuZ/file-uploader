@@ -1,5 +1,10 @@
 import { prisma } from "../lib/prisma.js";
-import { getCurrentTemplate, getFolderRedirectPath } from "../lib/helpers.js";
+import {
+  getCurrentTemplate,
+  getFolderData,
+  getFolderRedirectPath,
+  getUploadRedirectPath,
+} from "../lib/helpers.js";
 
 async function postUpload(req, res) {
   const { id } = req.user;
@@ -9,10 +14,13 @@ async function postUpload(req, res) {
     const newPath = getFolderRedirectPath(folderId, "new");
     const editPath = getFolderRedirectPath(folderId, "edit");
     const deletePath = getFolderRedirectPath(folderId, "delete");
+    const uploadPath = getUploadRedirectPath(folderId);
     const template = getCurrentTemplate(folderId);
     const folder = await getFolderData(id, folderId, req.folder);
 
     const dashboardModals = {
+      uploadFilePath: uploadPath,
+      openUploadFileModal: true,
       newFolderPath: newPath,
       openNewFolderModal: false,
     };
@@ -44,8 +52,6 @@ async function postUpload(req, res) {
   });
 
   const path = getFolderRedirectPath(folderId, null);
-
-  console.log(req.file);
 
   req.session.confirmMessage = "File Uploaded!";
   res.redirect(path);

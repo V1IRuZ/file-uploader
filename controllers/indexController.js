@@ -10,6 +10,8 @@ async function getHome(req, res) {
   const confirmMessage = req.session.confirmMessage;
 
   const dashboardModals = {
+    uploadFilePath: "/files/upload",
+    openUploadFileModal: false,
     newFolderPath: "/folders/new",
     openNewFolderModal: false,
   };
@@ -101,10 +103,4 @@ function getInvalid(req, res) {
   throw new CustomNotFoundError("Page Not Found");
 }
 
-export {
-  getHome,
-  getRegisterForm,
-  postRegisterForm,
-  getInvalid,
-  getLogOut,
-};
+export { getHome, getRegisterForm, postRegisterForm, getInvalid, getLogOut };

@@ -2,8 +2,11 @@ const uploadFileModal = document.querySelector("#upload");
 const openUploadBtn = document.querySelector("#open-upload");
 const closeUploadBtn = document.querySelector("#close-upload");
 
+if (uploadFileModal.dataset.open === "true") {
+  uploadFileModal.showModal();
+}
+
 openUploadBtn.addEventListener("click", () => {
-  console.log("HERE!");
   uploadFileModal.showModal();
 });
 

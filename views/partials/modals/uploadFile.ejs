@@ -1,6 +1,7 @@
-<dialog id="upload">
-  <form action="/files/upload" method="post" enctype="multipart/form-data" class="form">
+<dialog id="upload" data-open="<%= dashboardModals.openUploadFileModal ? 'true' : 'false' %>">
+  <form action="<%= dashboardModals.uploadFilePath %>" method="post" enctype="multipart/form-data" class="form">
     <h2>UPLOAD FILE</h2>
+    <%- include('../errors', {errors: errors}) %>
     <input type="file" name="uploaded_file">
     <div class="btns">
       <button type="submit">UPLOAD</button>

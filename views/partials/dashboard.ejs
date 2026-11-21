@@ -1,7 +1,7 @@
 <div class="dashboard">
   <div class="options">
     <button id="open-upload">UPLOAD FILE</button>
-    <%- include('modals/uploadFile') %>
+    <%- include('modals/uploadFile', { dashboardModals: dashboardModals, errors: errors }) %>
     <button id="open-new-folder">ADD FOLDER</button>
     <%- include('modals/newFolder', { dashboardModals: dashboardModals, errors: errors }) %>
   </div>
