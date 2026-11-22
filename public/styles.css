@@ -384,6 +384,63 @@ FOLDER
 }
 
 /*-----------------------
+FILE
+-----------------------*/
+
+.file-location {
+  display: flex;
+  font-size: 1.5rem;
+  gap: 24px;
+  padding: 16px;
+}
+
+.file-location .return a {
+  display: flex;
+  gap: 8px;
+  text-wrap: nowrap;
+}
+
+.current-file {
+  width: clamp(320px, 100%, 600px);
+  display: flex;
+  gap: 20px;
+  flex-direction: column;
+}
+
+.file-name {
+  display: flex;
+  align-items: center;
+  gap: min(24px, 1vw + 5px);
+}
+
+.file-name img {
+  width: 72px;
+}
+
+.file-name h2 {
+  font-size: 2rem;
+}
+
+.file-info ul {
+  font-size: 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.download .btn {
+  padding: 6px 12px;
+  font-weight: 900;
+  text-shadow: var(--text-shadow);
+  font-size: 1.5rem;
+  border-radius: 6px;
+  border-style: none;
+  background-color: var(--cyan);
+  color: var(--white);
+}
+
+/*-----------------------
 MODALS
 -----------------------*/
 
