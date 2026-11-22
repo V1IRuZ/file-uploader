@@ -4,6 +4,8 @@ import {
   getFolderData,
   getFolderRedirectPath,
   getUploadRedirectPath,
+  formatDate,
+  formatFileSize,
 } from "../lib/helpers.js";
 
 async function postUpload(req, res, next) {
@@ -60,4 +62,13 @@ async function postUpload(req, res, next) {
   }
 }
 
-export { postUpload };
+async function getFile(req, res) {
+  const file = {
+    ...req.currentFile,
+    uploadedAt: formatDate(req.currentFile.uploadedAt),
+    size: formatFileSize(req.currentFile.size),
+  };
+  res.render("file", { file: file });
+}
+
+export { postUpload, getFile };
