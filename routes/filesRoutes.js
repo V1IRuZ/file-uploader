@@ -10,5 +10,6 @@ filesRouter.post(
   upload.single("uploaded_file"),
   filesController.postUpload,
 );
+filesRouter.get("/:fileId", filesController.getFile);
 
 export { filesRouter };
