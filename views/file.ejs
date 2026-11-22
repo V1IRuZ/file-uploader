@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=§, initial-scale=1.0">
+  <title><%= file.originalName %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <div class="page">
+    <%- include('partials/header') %>
+    <main class="content">
+      <div class="file-location">
+        <div class="return">
+          <a href="/folders/<%= file.folderId %>">
+            <img src="/icons/return.svg" alt="">
+            <span>RETURN</span>
+          </a>
+        </div>
+      </div>
+      <div class="current-file">
+        <div class="file-name">
+          <img src="/icons/file.svg" alt="">
+          <h2><%= file.originalName %></h2>
+        </div>
+        <div class="file-info">
+          <ul>
+            <li>TYPE: <%= file.mimeType %></li>
+            <li>SIZE: <%= file.size  %></li>
+            <li>UPLOADED: <%= file.uploadedAt  %></li>
+          </ul>
+        </div>
+        <div class="download">
+          <button class="btn">DOWNLOAD</button>
+        </div>
+      </div>
+    </main>
+    <%- include('partials/footer') %>
+  </div>
+</body>
+
+</html>
