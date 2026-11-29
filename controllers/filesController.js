@@ -1,4 +1,5 @@
 import { prisma } from "../lib/prisma.js";
+import { cloudinary } from "../lib/cloudinary.js";
 import {
   getCurrentTemplate,
   getFolderData,
@@ -54,6 +55,7 @@ async function postUpload(req, res, next) {
         storagePath: result.secure_url,
         size: req.file.size,
         mimeType: req.file.mimetype,
+        resourceType: result.resource_type,
       },
     });
     const path = getFolderRedirectPath(folderId, null);
@@ -65,13 +67,22 @@ async function postUpload(req, res, next) {
   }
 }
 
-async function getFile(req, res) {
-  const file = {
-    ...req.currentFile,
-    uploadedAt: formatDate(req.currentFile.uploadedAt),
-    size: formatFileSize(req.currentFile.size),
-  };
-  res.render("file", { file: file });
+async function getFile(req, res, next) {
+  try {
+    const file = {
+      ...req.currentFile,
+      uploadedAt: formatDate(req.currentFile.uploadedAt),
+      size: formatFileSize(req.currentFile.size),
+    };
+
+    const downloadUrl = cloudinary.url(file.filename, {
+      resource_type: file,
+    });
+
+    res.render("file", { file: file, downloadUrl: downloadUrl });
+  } catch (error) {
+    next(error);
+  }
 }
 
 export { postUpload, getFile };
