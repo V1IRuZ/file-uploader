@@ -76,7 +76,9 @@ async function getFile(req, res, next) {
     };
 
     const downloadUrl = cloudinary.url(file.filename, {
-      resource_type: file,
+      resource_type: file.resourceType,
+      flags: "attachment",
+      secure: true,
     });
 
     res.render("file", { file: file, downloadUrl: downloadUrl });
