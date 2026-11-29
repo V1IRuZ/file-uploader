@@ -29,6 +29,7 @@ model File {
   storagePath  String
   size         Int
   mimeType     String
+  resourceType String
   userId       Int
   folderId     Int?
   uploadedAt   DateTime? @default(now())
@@ -37,15 +38,15 @@ model File {
 }
 
 model Folder {
-  id              Int      @id @default(autoincrement())
-  name            String
-  userId          Int
-  modifiedAt      DateTime @updatedAt
-  user            User     @relation(fields: [userId], references: [id])
+  id             Int      @id @default(autoincrement())
+  name           String
+  userId         Int
+  modifiedAt     DateTime @updatedAt
+  user           User     @relation(fields: [userId], references: [id])
   parentFolderId Int?
-  parentFolder    Folder?  @relation("FolderHierarchy", fields: [parentFolderId], references: [id])
-  subfolders      Folder[] @relation("FolderHierarchy")
-  files           File[]
+  parentFolder   Folder?  @relation("FolderHierarchy", fields: [parentFolderId], references: [id])
+  subfolders     Folder[] @relation("FolderHierarchy")
+  files          File[]
 }
 
 model Session {
