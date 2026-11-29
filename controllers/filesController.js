@@ -6,6 +6,7 @@ import {
   getUploadRedirectPath,
   formatDate,
   formatFileSize,
+  uploadToCloudinary,
 } from "../lib/helpers.js";
 
 async function postUpload(req, res, next) {
@@ -42,13 +43,15 @@ async function postUpload(req, res, next) {
   }
 
   try {
+    const result = await uploadToCloudinary(req.file);
+
     await prisma.file.create({
       data: {
         userId: id,
         folderId: folderId,
-        filename: req.file.filename,
+        filename: result.public_id,
         originalName: req.file.originalname,
-        storagePath: req.file.path,
+        storagePath: result.secure_url,
         size: req.file.size,
         mimeType: req.file.mimetype,
       },
