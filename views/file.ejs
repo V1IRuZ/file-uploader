@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=§, initial-scale=1.0">
   <title><%= file.originalName %></title>
   <link rel="stylesheet" href="/styles.css">
+  <script src="/js/fileModals.js" defer></script>
 </head>
 
 <body>
@@ -19,6 +20,11 @@
             <span>RETURN</span>
           </a>
         </div>
+        <button id="open-delete-file" class="delete-file">
+          <img src="/icons/delete.svg" alt="">
+          <span>DELETE</span>
+        </button>
+        <%- include('partials/modals/deleteFile', { deleteFilePath: deleteFilePath }) %>
       </div>
       <div class="current-file">
         <div class="file-name">
