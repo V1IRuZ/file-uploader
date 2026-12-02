@@ -69,6 +69,8 @@ async function postUpload(req, res, next) {
 
 async function getFile(req, res, next) {
   try {
+    const { fileId } = req.params;
+
     const file = {
       ...req.currentFile,
       uploadedAt: formatDate(req.currentFile.uploadedAt),
@@ -81,10 +83,48 @@ async function getFile(req, res, next) {
       secure: true,
     });
 
-    res.render("file", { file: file, downloadUrl: downloadUrl });
+    const deleteFilePath = `/files/${fileId}/delete`;
+
+    res.render("file", {
+      file: file,
+      downloadUrl: downloadUrl,
+      deleteFilePath: deleteFilePath,
+    });
   } catch (error) {
     next(error);
   }
 }
 
-export { postUpload, getFile };
+async function postDeleteFile(req, res, next) {
+  try {
+    const { fileId } = req.params;
+    const filename = req.currentFile.filename;
+    const resourceType = req.currentFile.resourceType;
+    const redirectPath = req.currentFile.folderId
+      ? `/folders/${req.currentFile.folderId}`
+      : "/";
+
+    const result = await cloudinary.uploader.destroy(filename, {
+      resource_type: resourceType,
+      invalidate: true,
+    });
+
+    if (result.result !== "ok") {
+      throw new Error(`Cloudinary file deletion failed: ${result.result}`);
+    }
+
+    await prisma.file.delete({
+      where: {
+        id: Number(fileId),
+      },
+    });
+
+    req.session.confirmMessage = "File successfully deleted.";
+
+    res.redirect(redirectPath);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export { postUpload, getFile, postDeleteFile };
