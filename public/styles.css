@@ -394,10 +394,16 @@ FILE
   padding: 16px;
 }
 
-.file-location .return a {
+.file-location .return a,
+.delete-file {
   display: flex;
   gap: 8px;
   text-wrap: nowrap;
+}
+
+.delete-file {
+  color: var(--white);
+  background-color: var(--black);
 }
 
 .current-file {
