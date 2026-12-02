@@ -18,5 +18,11 @@ filesRouter.get(
   requireFileOwnership,
   filesController.getFile,
 );
+filesRouter.post(
+  "/:fileId/delete",
+  validateFileId,
+  requireFileOwnership,
+  filesController.postDeleteFile,
+);
 
 export { filesRouter };
