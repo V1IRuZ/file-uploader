@@ -435,8 +435,15 @@ FILE
   gap: 6px;
 }
 
+.download {
+  display: flex;
+}
+
 .download .btn {
-  padding: 6px 12px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 24px;
   font-weight: 900;
   text-shadow: var(--text-shadow);
   font-size: 1.5rem;
