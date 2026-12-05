@@ -1,5 +1,6 @@
 import { prisma } from "../lib/prisma.js";
 import { cloudinary } from "../lib/cloudinary.js";
+import { updateFolderModiedAt } from "../lib/folder.js";
 import {
   getCurrentTemplate,
   getFolderData,
@@ -58,6 +59,9 @@ async function postUpload(req, res, next) {
         resourceType: result.resource_type,
       },
     });
+
+    await updateFolderModiedAt(folderId);
+
     const path = getFolderRedirectPath(folderId, null);
 
     req.session.confirmMessage = "File Uploaded!";
@@ -118,6 +122,8 @@ async function postDeleteFile(req, res, next) {
         id: Number(fileId),
       },
     });
+
+    await updateFolderModiedAt(folderId);
 
     req.session.confirmMessage = "File successfully deleted.";
 
