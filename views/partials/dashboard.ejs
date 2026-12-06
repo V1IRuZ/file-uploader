@@ -15,9 +15,7 @@
         <img src="/icons/folder.svg" alt="">
         <span><%= folder.name  %></span>
       </a>
-      <button>
-        EDIT
-      </button>
+      <p>Modified: <%= folder.modifiedAt %></p>
     </li>
     <% }) %>
   </ul>
@@ -28,9 +26,7 @@
         <img src="/icons/file.svg" alt="">
         <span><%= file.originalName %></span>
       </a>
-      <button>
-        EDIT
-      </button>
+      <p><%= file.size %></p>
     </li>
     <% }) %>
   </ul>
