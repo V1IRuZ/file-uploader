@@ -123,7 +123,7 @@ async function postDeleteFile(req, res, next) {
       },
     });
 
-    await updateFolderModiedAt(folderId);
+    await updateFolderModiedAt(req.currentFile.folderId);
 
     req.session.confirmMessage = "File successfully deleted.";
 
