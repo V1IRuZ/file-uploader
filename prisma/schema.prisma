@@ -42,11 +42,22 @@ model Folder {
   name           String
   userId         Int
   modifiedAt     DateTime @updatedAt
+  shareToken     String?  @unique
   user           User     @relation(fields: [userId], references: [id])
   parentFolderId Int?
   parentFolder   Folder?  @relation("FolderHierarchy", fields: [parentFolderId], references: [id])
   subfolders     Folder[] @relation("FolderHierarchy")
   files          File[]
+  share          Share?
+}
+
+model Share {
+  id          Int      @id @default(autoincrement())
+  folderId    Int      @unique
+  title       String
+  description String?
+  expiryDate  DateTime
+  folder      Folder  @relation(fields: [folderId], references: [id], onDelete: Cascade)
 }
 
 model Session {
