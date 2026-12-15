@@ -371,7 +371,8 @@ FOLDER
 .folder-name,
 .return a,
 .edit-folder,
-.delete-folder {
+.delete-folder,
+.share-folder {
   display: flex;
   gap: 8px;
   text-wrap: nowrap;
