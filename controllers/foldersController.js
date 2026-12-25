@@ -185,4 +185,15 @@ async function getFolder(req, res) {
   });
 }
 
-export { postCreateFolder, getFolder, postEditFolder, postDeleteFolder };
+function getShareFolder(req, res) {
+  const folder = req.folder;
+  res.render("shareForm", { folder: folder });
+}
+
+export {
+  postCreateFolder,
+  getFolder,
+  postEditFolder,
+  postDeleteFolder,
+  getShareFolder,
+};
