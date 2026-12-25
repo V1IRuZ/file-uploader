@@ -40,5 +40,11 @@ foldersRouter.post(
   upload.single("uploaded_file"),
   filesController.postUpload,
 );
+foldersRouter.get(
+  "/:folderId/share",
+  validateFolderId,
+  requireFolderOwnership,
+  foldersController.getShareFolder,
+);
 
 export { foldersRouter };
